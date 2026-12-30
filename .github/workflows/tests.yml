@@ -35,5 +35,5 @@ jobs:
       - name: Syntax-check Python sources
         run: python -m compileall -q streamlit_app.py app_pages components src scripts tests
 
-      - name: Run pytest suite
-  run: python -m pytest -v
+           - name: Run pytest suite
+           run: python -m pytest -v
