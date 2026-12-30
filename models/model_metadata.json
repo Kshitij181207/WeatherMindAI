@@ -1,0 +1,422 @@
+{
+  "task_type": "next_day_precipitation_regression",
+  "task_note": "Predicts daily precipitation amount (mm), which includes melted snow in cold cities. This is a regression model, not a binary rain/no-rain classifier.",
+  "trained_at_utc": "2026-12-30T09:54:03Z",
+  "data_source": "OPEN_METEO_ARCHIVE",
+  "synthetic_data_used": false,
+  "selected_model": "Ridge Regression",
+  "selection_metric": "Lowest held-out test RMSE (mm/day)",
+  "train_rows": 11632,
+  "test_rows": 2912,
+  "train_date_range": {
+    "start": "2022-01-03",
+    "end": "2025-12-26"
+  },
+  "test_date_range": {
+    "start": "2025-12-27",
+    "end": "2026-12-25"
+  },
+  "trained_cities": [
+    "Cairo",
+    "Delhi",
+    "London",
+    "New York",
+    "Singapore",
+    "Sydney",
+    "S\u00e3o Paulo",
+    "Tokyo"
+  ],
+  "feature_columns": [
+    "precip_lag1",
+    "precip_lag2",
+    "precip_lag3",
+    "precip_roll3_sum",
+    "precip_roll7_sum",
+    "precip_roll7_mean",
+    "rain_streak_days",
+    "temp_mean_lag1",
+    "temp_range_lag1",
+    "temp_diff_1d",
+    "humidity_lag1",
+    "humidity_roll3_mean",
+    "humidity_diff_1d",
+    "wind_max_lag1",
+    "wind_roll3_mean",
+    "pressure_msl_lag1",
+    "pressure_msl_diff_1d",
+    "pressure_msl_diff_3d",
+    "doy_sin",
+    "doy_cos",
+    "month_sin",
+    "month_cos",
+    "latitude",
+    "longitude",
+    "elevation_m",
+    "city_name"
+  ],
+  "model_comparison": [
+    {
+      "model": "Baseline: Persistence (Lag-1)",
+      "kind": "baseline",
+      "mae": 3.996,
+      "rmse": 9.873,
+      "r2": -0.394
+    },
+    {
+      "model": "Baseline: City-Month Mean",
+      "kind": "baseline",
+      "mae": 3.88,
+      "rmse": 8.076,
+      "r2": 0.067
+    },
+    {
+      "model": "Ridge Regression",
+      "kind": "ml_model",
+      "mae": 3.726,
+      "rmse": 7.814,
+      "r2": 0.127
+    },
+    {
+      "model": "Random Forest Regressor",
+      "kind": "ml_model",
+      "mae": 3.831,
+      "rmse": 7.854,
+      "r2": 0.118
+    },
+    {
+      "model": "HistGradientBoosting Regressor",
+      "kind": "ml_model",
+      "mae": 3.728,
+      "rmse": 7.834,
+      "r2": 0.122
+    }
+  ],
+  "per_city_test_metrics": {
+    "Cairo": {
+      "test_rows": 364,
+      "actual_mean_mm": 0.15,
+      "actual_max_mm": 17.8,
+      "model_mae": 0.443,
+      "model_rmse": 1.295,
+      "model_r2": -0.23,
+      "persistence_rmse": 1.608,
+      "beats_persistence": true
+    },
+    "Delhi": {
+      "test_rows": 364,
+      "actual_mean_mm": 2.55,
+      "actual_max_mm": 152.8,
+      "model_mae": 3.204,
+      "model_rmse": 9.469,
+      "model_r2": 0.078,
+      "persistence_rmse": 12.515,
+      "beats_persistence": true
+    },
+    "London": {
+      "test_rows": 364,
+      "actual_mean_mm": 1.88,
+      "actual_max_mm": 26.3,
+      "model_mae": 2.15,
+      "model_rmse": 3.479,
+      "model_r2": 0.056,
+      "persistence_rmse": 4.438,
+      "beats_persistence": true
+    },
+    "New York": {
+      "test_rows": 364,
+      "actual_mean_mm": 3.83,
+      "actual_max_mm": 62.2,
+      "model_mae": 4.829,
+      "model_rmse": 8.54,
+      "model_r2": 0.02,
+      "persistence_rmse": 11.443,
+      "beats_persistence": true
+    },
+    "Singapore": {
+      "test_rows": 364,
+      "actual_mean_mm": 4.5,
+      "actual_max_mm": 46.5,
+      "model_mae": 4.322,
+      "model_rmse": 6.03,
+      "model_r2": 0.066,
+      "persistence_rmse": 7.393,
+      "beats_persistence": true
+    },
+    "Sydney": {
+      "test_rows": 364,
+      "actual_mean_mm": 2.75,
+      "actual_max_mm": 58.4,
+      "model_mae": 3.229,
+      "model_rmse": 5.618,
+      "model_r2": 0.099,
+      "persistence_rmse": 6.251,
+      "beats_persistence": true
+    },
+    "S\u00e3o Paulo": {
+      "test_rows": 364,
+      "actual_mean_mm": 5.64,
+      "actual_max_mm": 37.1,
+      "model_mae": 4.828,
+      "model_rmse": 7.065,
+      "model_r2": 0.134,
+      "persistence_rmse": 8.5,
+      "beats_persistence": true
+    },
+    "Tokyo": {
+      "test_rows": 364,
+      "actual_mean_mm": 6.19,
+      "actual_max_mm": 143.2,
+      "model_mae": 6.804,
+      "model_rmse": 13.938,
+      "model_r2": 0.092,
+      "persistence_rmse": 17.435,
+      "beats_persistence": true
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "precip_lag1",
+      "importance_mean": 0.2444,
+      "importance_std": 0.015
+    },
+    {
+      "feature": "temp_mean_lag1",
+      "importance_mean": 0.1094,
+      "importance_std": 0.0197
+    },
+    {
+      "feature": "city_name",
+      "importance_mean": 0.0942,
+      "importance_std": 0.0121
+    },
+    {
+      "feature": "humidity_diff_1d",
+      "importance_mean": 0.0485,
+      "importance_std": 0.0156
+    },
+    {
+      "feature": "temp_range_lag1",
+      "importance_mean": 0.0356,
+      "importance_std": 0.0101
+    },
+    {
+      "feature": "pressure_msl_diff_1d",
+      "importance_mean": 0.0332,
+      "importance_std": 0.0055
+    },
+    {
+      "feature": "month_sin",
+      "importance_mean": 0.0245,
+      "importance_std": 0.0061
+    },
+    {
+      "feature": "precip_roll3_sum",
+      "importance_mean": 0.024,
+      "importance_std": 0.0111
+    },
+    {
+      "feature": "doy_sin",
+      "importance_mean": 0.0183,
+      "importance_std": 0.0099
+    },
+    {
+      "feature": "humidity_lag1",
+      "importance_mean": 0.0168,
+      "importance_std": 0.0035
+    },
+    {
+      "feature": "humidity_roll3_mean",
+      "importance_mean": 0.0149,
+      "importance_std": 0.0072
+    },
+    {
+      "feature": "doy_cos",
+      "importance_mean": 0.011,
+      "importance_std": 0.0093
+    },
+    {
+      "feature": "temp_diff_1d",
+      "importance_mean": 0.0091,
+      "importance_std": 0.0048
+    },
+    {
+      "feature": "precip_lag2",
+      "importance_mean": 0.0087,
+      "importance_std": 0.0082
+    },
+    {
+      "feature": "wind_roll3_mean",
+      "importance_mean": 0.0036,
+      "importance_std": 0.0006
+    },
+    {
+      "feature": "month_cos",
+      "importance_mean": 0.0036,
+      "importance_std": 0.0028
+    },
+    {
+      "feature": "precip_lag3",
+      "importance_mean": 0.0028,
+      "importance_std": 0.0007
+    },
+    {
+      "feature": "precip_roll7_sum",
+      "importance_mean": 0.0026,
+      "importance_std": 0.0029
+    },
+    {
+      "feature": "precip_roll7_mean",
+      "importance_mean": 0.0026,
+      "importance_std": 0.0029
+    },
+    {
+      "feature": "longitude",
+      "importance_mean": 0.0023,
+      "importance_std": 0.0008
+    },
+    {
+      "feature": "pressure_msl_lag1",
+      "importance_mean": 0.0011,
+      "importance_std": 0.0016
+    },
+    {
+      "feature": "pressure_msl_diff_3d",
+      "importance_mean": 0.0004,
+      "importance_std": 0.0007
+    },
+    {
+      "feature": "rain_streak_days",
+      "importance_mean": 0.0001,
+      "importance_std": 0.0011
+    },
+    {
+      "feature": "wind_max_lag1",
+      "importance_mean": -0.0,
+      "importance_std": 0.0019
+    },
+    {
+      "feature": "latitude",
+      "importance_mean": -0.0001,
+      "importance_std": 0.0005
+    },
+    {
+      "feature": "elevation_m",
+      "importance_mean": -0.0024,
+      "importance_std": 0.0007
+    }
+  ],
+  "data_quality_audit": {
+    "total_rows": 14600,
+    "city_count": 8,
+    "start_date": "2021-12-27",
+    "end_date": "2026-12-25",
+    "duplicate_city_date_rows": 0,
+    "negative_precip_rows": 0,
+    "negative_wind_rows": 0,
+    "invalid_humidity_rows": 0,
+    "missing_by_column": {
+      "date": 0,
+      "city_name": 0,
+      "display_label": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "elevation_m": 0,
+      "temp_max_c": 0,
+      "temp_min_c": 0,
+      "temp_mean_c": 0,
+      "humidity_mean_pct": 0,
+      "precipitation_sum_mm": 0,
+      "wind_speed_max_kmh": 0,
+      "pressure_msl_mean_hpa": 0
+    },
+    "city_summary": {
+      "Cairo": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 8.0,
+        "mean_daily_precip_mm": 0.1,
+        "max_daily_precip_mm": 17.8
+      },
+      "Delhi": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 36.5,
+        "mean_daily_precip_mm": 2.41,
+        "max_daily_precip_mm": 201.1
+      },
+      "London": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 59.5,
+        "mean_daily_precip_mm": 2.0,
+        "max_daily_precip_mm": 51.6
+      },
+      "New York": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 50.3,
+        "mean_daily_precip_mm": 3.68,
+        "max_daily_precip_mm": 183.6
+      },
+      "Singapore": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 96.0,
+        "mean_daily_precip_mm": 6.14,
+        "max_daily_precip_mm": 92.1
+      },
+      "Sydney": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 60.8,
+        "mean_daily_precip_mm": 3.19,
+        "max_daily_precip_mm": 68.6
+      },
+      "S\u00e3o Paulo": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 65.4,
+        "mean_daily_precip_mm": 4.06,
+        "max_daily_precip_mm": 51.8
+      },
+      "Tokyo": {
+        "rows": 1825,
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-25",
+        "date_gaps": 0,
+        "missing_core_cells": 0,
+        "wet_day_pct": 53.2,
+        "mean_daily_precip_mm": 4.51,
+        "max_daily_precip_mm": 143.2
+      }
+    }
+  },
+  "limitations": [
+    "Trained strictly on 8 representative cities; do not assume accuracy for arbitrary unseen climates.",
+    "Daily totals hide short, intense sub-daily cloudbursts and flash-flood peaks.",
+    "Extreme convective and monsoon rainfall outliers are harder to predict than dry days, which depresses R\u00b2.",
+    "Open-Meteo precipitation_sum includes melted snow in cold climates (e.g., New York).",
+    "Regression predicts expected rainfall amount (mm/day), not calibrated binary rain/no-rain probability."
+  ]
+}

@@ -1,0 +1,11 @@
+# Direct runtime dependencies for WeatherMind AI — Global Edition
+# (scipy and joblib are installed automatically by scikit-learn;
+# pyproj, shapely, pyogrio, and affine are installed by rasterio/geopandas.)
+streamlit>=1.57,<2.0
+pandas>=2.2,<4.0
+numpy>=2.0,<3.0
+scikit-learn>=1.6,<2.0
+plotly>=6.0,<8.0
+requests>=2.31,<3.0
+rasterio>=1.4,<2.0
+geopandas>=1.0,<2.0

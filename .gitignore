@@ -1,0 +1,43 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & local secrets (NEVER commit credentials!)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Logs & temporary download fragments
+*.log
+*.part
+*.tmp
+
+# Large raw & processed datasets / DEM tiles (downloaded on demand or via training script)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Keep the small, trained rainfall model artifacts (~280 KB total) tracked so
+# fresh clones and Streamlit Community Cloud deployments work out of the box.
+!models/.gitkeep
+!models/rainfall_model.joblib
+!models/model_metadata.json
+!models/test_predictions.csv
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

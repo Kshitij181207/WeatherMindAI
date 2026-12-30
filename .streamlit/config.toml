@@ -1,0 +1,61 @@
+[theme]
+base = "dark"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+codeFontSize = "0.82rem"
+headingFontSizes = ["28px", "20px", "16px", "14px", "13px", "12px"]
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 600
+linkUnderline = false
+baseRadius = "0.5rem"
+buttonRadius = "0.45rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1rem"
+paddingBottom = "2rem"
+
+# Sophisticated dark environmental-intelligence palette
+backgroundColor = "#0B0F14"
+secondaryBackgroundColor = "#131922"
+textColor = "#E6EDF3"
+borderColor = "#24303F"
+primaryColor = "#0F766E"
+linkColor = "#5EEAD4"
+codeBackgroundColor = "#161E28"
+codeTextColor = "#7DD3FC"
+
+# Restrained semantic colors
+greenColor = "#10B981"
+blueColor = "#38BDF8"
+orangeColor = "#D97706"
+yellowColor = "#CA8A04"
+redColor = "#C24141"
+violetColor = "#8B5CF6"
+grayColor = "#64748B"
+
+# Dataframe chrome
+dataframeHeaderBackgroundColor = "#161E28"
+dataframeHeaderTextColor = "#CBD5E1"
+dataframeBorderColor = "#24303F"
+
+# Unified muted chart palette
+chartCategoricalColors = ["#2DD4BF", "#38BDF8", "#D97706", "#C24141", "#34D399", "#818CF8", "#94A3B8"]
+chartSequentialColors = ["#0F172A", "#115E59", "#0F766E", "#0D9488", "#14B8A6", "#2DD4BF", "#5EEAD4", "#99F6E4", "#CCFBF1", "#F0FDFA"]
+chartDivergingColors = ["#1D4ED8", "#2563EB", "#38BDF8", "#7DD3FC", "#CBD5E1", "#FDE68A", "#F59E0B", "#D97706", "#C24141", "#991B1B"]
+
+[theme.sidebar]
+backgroundColor = "#0F141B"
+secondaryBackgroundColor = "#161E28"
+textColor = "#E6EDF3"
+borderColor = "#24303F"
+paddingTop = "0.75rem"
+paddingBottom = "1.5rem"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
