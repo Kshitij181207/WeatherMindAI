@@ -36,4 +36,4 @@ jobs:
         run: python -m compileall -q streamlit_app.py app_pages components src scripts tests
 
       - name: Run pytest suite
-        run: pytest -v
+  run: python -m pytest -v
